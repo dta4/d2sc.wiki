@@ -56,13 +56,14 @@ git branch -a
 
 #### Developer publishes local commits to fork and contributes via PR:
 ```bash
-git sync
-git push origin --all
+# ...
+git commit -m '(Initial) commit.'
+git pull-request -f -p -m 'Requesting a (first) pull...'
 ```
 
 #### Developer keeps the fork in sync with the upstream:
 ```bash
 git status
 git sync
-git push origin
+git push origin # --all
 ```
