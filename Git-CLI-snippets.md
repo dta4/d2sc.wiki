@@ -54,16 +54,22 @@ git remote -v
 git branch -a
 ```
 
-#### Developer publishes local commits to fork and contributes via PR:
+#### Developer branches, publishes local commits to fork and contributes via PR:
 ```bash
+git checkout -b branch
 # ...
 git commit -m '(Initial) commit.'
-git pull-request -f -p -m 'Requesting a (first) pull...'
+# IMPORTANT: Dangerous! Attempts to push to upstream instead of origin, with the defaults...
+#                       ...needs further investigation.
+### git pull-request -f -p -m 'Requesting a (first) pull...'
 ```
 
 #### Developer keeps the fork in sync with the upstream:
 ```bash
-git status
-git sync
-git push origin # --all
+# git status
+# git fetch upstream
+# git merge upstream/master master
+# -or- rebase upstream/master
+# git sync
+# git push origin # --all
 ```
